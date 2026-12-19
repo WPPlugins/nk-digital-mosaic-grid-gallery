@@ -1,0 +1,383 @@
+/* =============================================================
+   Mosaic Grid Gallery — Editorial Design v1.3.3
+   Galerie d'art contemporaine — yvaliks.com
+   ============================================================= */
+
+
+/* ── Variables ─────────────────────────────────────────────── */
+.mosaic-grid-wrapper {
+    animation: nkBentoReveal 0.35s ease both;
+    --nk-ease:     cubic-bezier(0.4, 0, 0.2, 1);
+    --nk-ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --nk-dur:      0.52s;
+    --nk-ink:      8, 6, 4;
+    --nk-gold:     #c8a96e;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ── Grid ───────────────────────────────────────────────────── */
+.mosaic-grid-grid {
+    display: grid;
+    width: 100%;
+    /* grid-template-columns, gap et grid-auto-rows injectés en inline via PHP */
+}
+
+/* ── Cellule ────────────────────────────────────────────────── */
+.mosaic-grid-cell {
+    position: relative;
+    overflow: hidden;
+    background: #0d0b09;
+    cursor: default;
+    isolation: isolate;
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.18),
+        0 6px 24px rgba(0, 0, 0, 0.10);
+    transition: box-shadow var(--nk-dur) var(--nk-ease);
+}
+
+.mosaic-grid-cell:hover {
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.22),
+        0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* Shimmer diagonal au hover — lumière de galerie */
+.mosaic-grid-cell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: linear-gradient(
+        108deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.055) 48%,
+        transparent 76%
+    );
+    transform: translateX(-110%);
+    transition: transform 0.75s var(--nk-ease);
+    pointer-events: none;
+}
+
+.mosaic-grid-cell:hover::after {
+    transform: translateX(110%);
+}
+
+/* Curseur */
+.mosaic-grid-has-link { cursor: pointer; }
+.mosaic-grid-lb-trigger { cursor: zoom-in; }
+
+/* ── Image ──────────────────────────────────────────────────── */
+/* 1.5.13 : selecteur porte a 0,2,0 pour battre « .elementor img{height:auto} » (0,1,1) d Elementor,
+   qui laissait une bande sous l image ou la cadrait par le haut. */
+.mosaic-grid-grid .mosaic-grid-image,
+.mosaic-grid-grid .mosaic-grid-image-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--nk-img-pos, center center);
+    transform: scale(var(--nk-img-zoom, 1));
+    transform-origin: var(--nk-img-origin, center center);
+    transition:
+        transform var(--nk-dur) var(--nk-ease),
+        filter var(--nk-dur) var(--nk-ease);
+    display: block;
+    filter: saturate(0.88) brightness(0.96);
+}
+
+.mosaic-grid-cell:hover .mosaic-grid-image,
+.mosaic-grid-cell:hover .mosaic-grid-image-bg {
+    transform: scale(calc(var(--nk-img-zoom, 1) * 1.05));
+    filter: saturate(1.06) brightness(1.0);
+}
+
+/* ── Overlay ────────────────────────────────────────────────── */
+/* Note : le background est injecté inline par PHP (mode images).
+   En mode posts, ce gradient par défaut s'applique. */
+.mosaic-grid-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.45s var(--nk-ease);
+    pointer-events: none;
+    /* Gradient cinématique chaud — s'applique en mode posts (pas d'inline bg) */
+    background: linear-gradient(
+        to top,
+        rgba(var(--nk-ink), 0.90) 0%,
+        rgba(var(--nk-ink), 0.52) 42%,
+        rgba(var(--nk-ink), 0.08) 72%,
+        transparent 100%
+    );
+}
+
+.mosaic-grid-cell:hover .mosaic-grid-overlay {
+    opacity: 1;
+}
+
+/* ── Title wrap (mode images) ──────────────────────────────── */
+.mosaic-grid-title-wrap {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+        opacity 0.42s var(--nk-ease),
+        transform 0.42s var(--nk-ease);
+    pointer-events: none;
+    padding: 0 20px 18px;
+}
+
+.mosaic-grid-cell:hover .mosaic-grid-title-wrap {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Titre ──────────────────────────────────────────────────── */
+.mosaic-grid-title {
+    display: block;
+    color: #f4f0e8;
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: clamp(0.95rem, 1.8vw + 0.4rem, 1.55rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    margin: 0;
+    /* Slide-up pour mode posts (titre dans l'overlay) */
+    transform: translateY(5px);
+    transition: transform 0.42s var(--nk-ease) 0.04s;
+}
+
+.mosaic-grid-cell:hover .mosaic-grid-title {
+    transform: translateY(0);
+}
+
+/* ── Lien wrap ──────────────────────────────────────────────── */
+.mosaic-grid-link-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    text-decoration: none;
+}
+
+/* ── Désactiver zoom hover sur mobile ───────────────────────── */
+@media (max-width: 767px) {
+    .mosaic-grid-cell:hover .mosaic-grid-image,
+    .mosaic-grid-cell:hover .mosaic-grid-image-bg {
+        transform: scale(var(--nk-img-zoom, 1));
+        filter: saturate(0.88) brightness(0.96);
+    }
+}
+
+/* ── Mobile ─────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+    .mosaic-grid-grid {
+        grid-template-columns: 1fr !important;
+        grid-auto-rows: 220px !important;
+    }
+
+    .mosaic-grid-cell {
+        grid-column: span 1 !important;
+        grid-row: span 1 !important;
+        min-height: 180px;
+        cursor: default;
+    }
+
+    .mosaic-grid-lb-trigger { cursor: zoom-in; }
+
+    /* Toujours visibles sur mobile */
+    .mosaic-grid-overlay {
+        opacity: 1 !important;
+    }
+
+    .mosaic-grid-title-wrap {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+
+    .mosaic-grid-title,
+    .mosaic-grid-badge,
+    .mosaic-grid-read-more {
+        transform: translateY(0) !important;
+    }
+
+    .mosaic-grid-read-more {
+        background-size: 0 1px;
+    }
+}
+
+/* ================================================================
+   LIGHTBOX
+   ================================================================ */
+.mosaic-grid-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mosaic-grid-lightbox.nk-lb-hidden {
+    display: none !important;
+}
+
+/* Fond sombre */
+.nk-lb-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.94);
+    cursor: pointer;
+}
+
+/* Container centré */
+.nk-lb-container {
+    position: relative;
+    z-index: 1;
+    max-width: 94vw;
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: nkLbIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes nkLbIn {
+    from { opacity: 0; transform: scale(0.88); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* Image */
+.nk-lb-img-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-height: 82vh;
+    min-width: 60px;
+    min-height: 60px;
+}
+
+/* Spinner chargement */
+.nk-lb-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    border: 3px solid rgba(255, 255, 255, 0.15);
+    border-top-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: nkLbSpin 0.7s linear infinite;
+    display: none;
+    pointer-events: none;
+}
+.nk-lb-spinner.nk-lb-spinning {
+    display: block;
+}
+@keyframes nkLbSpin {
+    to { transform: rotate(360deg); }
+}
+@keyframes nkBentoReveal {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.nk-lb-img {
+    display: block;
+    max-width: 92vw;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+/* Légende */
+.nk-lb-caption {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.85rem;
+    margin: 10px 0 0;
+    text-align: center;
+    max-width: 500px;
+    min-height: 1.2em;
+    line-height: 1.4;
+}
+
+/* Bouton fermer */
+.nk-lb-close {
+    position: absolute;
+    top: -44px;
+    right: -4px;
+    background: rgba(255,255,255,0.12);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    padding: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+    z-index: 2;
+}
+
+.nk-lb-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.1);
+}
+
+/* Navigation précédent / suivant */
+.nk-lb-nav {
+    position: absolute;
+    inset: 0 -60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+@media (max-width: 767px) {
+    .nk-lb-nav {
+        inset: 0 -8px;
+    }
+}
+
+.nk-lb-prev,
+.nk-lb-next {
+    pointer-events: all;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    padding: 0;
+    transition: background 0.2s ease;
+}
+
+.nk-lb-prev:hover,
+.nk-lb-next:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.nk-lb-prev.nk-lb-hidden,
+.nk-lb-next.nk-lb-hidden {
+    opacity: 0;
+    pointer-events: none;
+}

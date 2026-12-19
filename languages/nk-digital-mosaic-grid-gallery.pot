@@ -1,0 +1,357 @@
+# Copyright (C) 2026 NK Digital & Services
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: NK Digital Mosaic Grid Gallery for Elementor 1.0.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nk-digital-mosaic-grid-gallery\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-13T08:47:54+01:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: nk-digital-mosaic-grid-gallery\n"
+
+#. Plugin Name of the plugin
+#: nk-digital-mosaic-grid-gallery.php
+msgid "NK Digital Mosaic Grid Gallery for Elementor"
+msgstr ""
+
+#. Description of the plugin
+#: nk-digital-mosaic-grid-gallery.php
+msgid "An Elementor widget that builds a mosaic (bento grid) gallery image by image: four cell sizes, precise cropping, hover overlay and a built-in lightbox."
+msgstr ""
+
+#. Author of the plugin
+#: nk-digital-mosaic-grid-gallery.php
+msgid "NK Digital & Services"
+msgstr ""
+
+#. Author URI of the plugin
+#: nk-digital-mosaic-grid-gallery.php
+msgid "https://nkaydigit.com"
+msgstr ""
+
+#: admin/admin-page.php:19
+#: admin/admin-page.php:20
+#: admin/admin-page.php:39
+msgid "NK Digital Mosaic Grid Gallery"
+msgstr ""
+
+#: admin/admin-page.php:40
+msgid "This plugin has no global settings: everything is set in the widget, directly in the Elementor editor."
+msgstr ""
+
+#: admin/admin-page.php:42
+msgid "Status"
+msgstr ""
+
+#: admin/admin-page.php:46
+msgid "Elementor"
+msgstr ""
+
+#: admin/admin-page.php:50
+msgid "active: the widget is available in the General category."
+msgstr ""
+
+#: admin/admin-page.php:51
+msgid "inactive: the widget cannot register until Elementor is activated."
+msgstr ""
+
+#: admin/admin-page.php:56
+msgid "Calls to external servers"
+msgstr ""
+
+#: admin/admin-page.php:57
+msgid "none"
+msgstr ""
+
+#: admin/admin-page.php:60
+msgid "Support"
+msgstr ""
+
+#: admin/admin-page.php:61
+msgid "WordPress.org support forum, answered within 48 business hours."
+msgstr ""
+
+#: admin/admin-page.php:66
+msgid "Pro version"
+msgstr ""
+
+#: admin/admin-page.php:68
+msgid "The free version builds a mosaic from the images you pick, with nothing locked."
+msgstr ""
+
+#: admin/admin-page.php:69
+msgid "A separate Pro add-on adds a second mode that fills the mosaic automatically from your posts: taxonomy filter, ordering, pagination, category badge and a \"Read more\" link."
+msgstr ""
+
+#: admin/admin-page.php:72
+msgid "Nothing is required to use the free version: no account, no key, no connection."
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:45
+msgid "Source"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:50
+msgid "Mode"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:54
+msgid "Images (manual)"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:64
+#: includes/class-mosaic-grid-widget.php:174
+msgid "Cells"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:72
+msgid "Image"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:78
+#: includes/class-mosaic-grid-widget.php:312
+msgid "Title"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:80
+msgid "My title"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:85
+msgid "Link (optional)"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:91
+msgid "Orientation"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:95
+msgid "Portrait"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:96
+msgid "Landscape"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:101
+msgid "Size"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:105
+msgid "Small"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:106
+msgid "Normal"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:107
+msgid "Large"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:108
+msgid "Hero"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:113
+msgid "Image position"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:117
+msgid "↖ Top left"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:118
+msgid "↑ Top center"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:119
+msgid "↗ Top right"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:120
+msgid "← Center left"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:121
+msgid "✛ Center"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:122
+msgid "→ Center right"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:123
+msgid "↙ Bottom left"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:124
+msgid "↓ Bottom center"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:125
+msgid "↘ Bottom right"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:130
+msgid "Crop zoom"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:134
+msgid "1.0 = no zoom. Increase to crop tighter, decrease to zoom out."
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:138
+msgid "Height multiplier"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:155
+msgid "Height multiplier — Tablet"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:159
+msgid "— Same as desktop —"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:170
+msgid "Leave empty to inherit the desktop multiplier."
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:185
+msgid "Grid"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:190
+msgid "Columns"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:196
+msgid "1 column"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:197
+msgid "2 columns"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:198
+msgid "3 columns"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:199
+msgid "4 columns"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:200
+msgid "6 columns"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:201
+msgid "8 columns"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:206
+msgid "Base row height (px)"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:212
+msgid "Each cell is a multiple of this height, according to the number of rows it spans."
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:216
+msgid "Gap between cells (px)"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:223
+msgid "Cell corner radius (px)"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:230
+msgid "Automatic packing (dense)"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:233
+#: includes/class-mosaic-grid-widget.php:292
+msgid "Yes"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:234
+#: includes/class-mosaic-grid-widget.php:293
+msgid "No"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:236
+msgid "The browser fills empty gaps automatically. The visual order may differ from the order of the list."
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:243
+msgid "Overlay"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:249
+msgid "Overlay style"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:253
+msgid "Solid color"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:254
+msgid "Bottom gradient"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:255
+msgid "Full gradient, top to bottom"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:260
+msgid "Color"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:266
+msgid "Opacity"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:273
+msgid "Mobile opacity (title visible)"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:283
+msgid "Lightbox"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:289
+msgid "Enable lightbox"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:299
+msgid "Note: the lightbox is automatically disabled for cells that have a link."
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:323
+msgid "Title color"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:330
+msgid "Alignment"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:342
+msgid "Padding"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:716
+msgid "Image viewer"
+msgstr ""
+
+#: includes/class-mosaic-grid-widget.php:719
+msgid "Close"
+msgstr ""
+
+#: nk-digital-mosaic-grid-gallery.php:37
+msgid "NK Digital Mosaic Grid Gallery needs the Elementor plugin (the free version is enough)."
+msgstr ""
